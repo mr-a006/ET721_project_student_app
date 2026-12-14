@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Student Learning App</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="dashboard">
+        <h1>Student Learning Management App</h1>
+
+        <h2>Welcome, {{ session['username'] }}!</h2>
+
+        <p>Welcome to your student dashboard.</p>
+
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+                <p class="message">{{ message }}</p>
+            {% endfor %}
+        {% endwith %}
+
+        <div class="dashboard-links">
+            <a href="{{ url_for('tasks') }}">My Tasks</a>
+            <a href="#">Blogs</a>
+            <a href="#">My Notes</a>
+        </div>
+
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,99 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    margin: 0;
+    padding: 20px;
+}
+
+.auth-container,
+.dashboard {
+    background-color: white;
+    max-width: 500px;
+    margin: 30px auto;
+    padding: 20px;
+    border-radius: 5px;
+    text-align: center;
+}
+
+h1 {
+    color: darkgreen;
+}
+
+input,
+textarea,
+select {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    box-sizing: border-box;
+}
+
+button {
+    background-color: green;
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: darkgreen;
+}
+
+a {
+    color: green;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+.dashboard-links a {
+    display: block;
+    background-color: green;
+    color: white;
+    padding: 10px;
+    margin: 10px 0;
+}
+
+.message {
+    color: green;
+    margin: 10px 0;
+}
+
+.task-container {
+    max-width: 700px;
+    margin: 30px auto;
+}
+
+.task-card {
+    background-color: white;
+    padding: 15px;
+    margin: 15px 0;
+    border: 1px solid #ccc;
+    text-align: left;
+}
+
+.task-card h3 {
+    color: darkgreen;
+}
+
+.task-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-top: 10px;
+}
+
+.task-actions form {
+    margin: 0;
+}
+
+.delete-button {
+    background-color: red;
+}
+
+.delete-button:hover {
+    background-color: darkred;
+}

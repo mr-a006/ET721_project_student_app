@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Task - Student Learning App</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="auth-container">
+        <h1>Edit Task</h1>
+
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+                <p class="message">{{ message }}</p>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST">
+            <input type="text" name="title"
+                   value="{{ task.title }}" required>
+
+            <input type="text" name="description"
+                   value="{{ task.description or '' }}">
+
+            <select name="category" required>
+                <option value="Academic" {% if task.category == 'Academic' %}selected{% endif %}>Academic</option>
+                <option value="Personal" {% if task.category == 'Personal' %}selected{% endif %}>Personal</option>
+                <option value="Deadlines" {% if task.category == 'Deadlines' %}selected{% endif %}>Deadlines</option>
+            </select>
+
+            <label for="due_date">Due Date</label>
+            <input type="date" name="due_date" id="due_date"
+                   value="{{ task.due_date.strftime('%Y-%m-%d') if task.due_date else '' }}">
+
+            <button type="submit">Save Changes</button>
+        </form>
+
+        <p><a href="{{ url_for('tasks') }}">Back to Tasks</a></p>
+    </div>
+</body>
+</html>
