@@ -15,10 +15,8 @@ app.config['UPLOAD_FOLDER'] = UPLOAD_FOLDER
 app.config['MAX_CONTENT_LENGTH'] = 16 * 1024 * 1024
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 
-
 def allowed_file(filename):
     return '.' in filename and filename.rsplit('.', 1)[1].lower() in ALLOWED_EXTENSIONS
-
 
 def login_required(f):
     @wraps(f)
@@ -29,13 +27,11 @@ def login_required(f):
         return f(*args, **kwargs)
     return decorated_function
 
-
 @app.route('/')
 def index():
     if 'user_id' in session:
         return redirect(url_for('dashboard'))
     return redirect(url_for('login'))
-
 
 @app.route('/signup', methods=['GET', 'POST'])
 def signup():
@@ -76,7 +72,6 @@ def signup():
 
     return render_template('signup.html')
 
-
 @app.route('/login', methods=['GET', 'POST'])
 def login():
     if request.method == 'POST':
@@ -106,12 +101,10 @@ def login():
 
     return render_template('login.html')
 
-
 @app.route('/dashboard')
 @login_required
 def dashboard():
     return render_template('dashboard.html')
-
 
 @app.route('/tasks', methods=['GET', 'POST'])
 @login_required
@@ -149,7 +142,6 @@ def tasks():
     connection.close()
 
     return render_template('tasks.html', tasks=all_tasks)
-
 
 @app.route('/edit_task/<int:task_id>', methods=['GET', 'POST'])
 @login_required
@@ -199,7 +191,6 @@ def edit_task(task_id):
 
     return render_template('edit_task.html', task=task)
 
-
 @app.route('/complete_task/<int:task_id>', methods=['POST'])
 @login_required
 def complete_task(task_id):
@@ -219,7 +210,6 @@ def complete_task(task_id):
 
     return redirect(url_for('tasks'))
 
-
 @app.route('/delete_task/<int:task_id>', methods=['POST'])
 @login_required
 def delete_task(task_id):
@@ -237,7 +227,6 @@ def delete_task(task_id):
 
     flash('Task deleted successfully.')
     return redirect(url_for('tasks'))
-
 
 @app.route('/blogs', methods=['GET', 'POST'])
 @login_required
@@ -274,7 +263,6 @@ def blogs():
     connection.close()
 
     return render_template('blogs.html', blogs=all_blogs)
-
 
 @app.route('/blog/<int:blog_id>')
 @login_required
@@ -330,7 +318,6 @@ def blog_detail(blog_id):
         user_liked=user_liked
     )
 
-
 @app.route('/edit_blog/<int:blog_id>', methods=['GET', 'POST'])
 @login_required
 def edit_blog(blog_id):
@@ -376,7 +363,6 @@ def edit_blog(blog_id):
 
     return render_template('edit_blog.html', blog=blog)
 
-
 @app.route('/delete_blog/<int:blog_id>', methods=['POST'])
 @login_required
 def delete_blog(blog_id):
@@ -414,7 +400,6 @@ def delete_blog(blog_id):
     flash('Blog post deleted successfully.')
     return redirect(url_for('blogs'))
 
-
 @app.route('/add_comment/<int:blog_id>', methods=['POST'])
 @login_required
 def add_comment(blog_id):
@@ -451,7 +436,6 @@ def add_comment(blog_id):
 
     flash('Comment added successfully.')
     return redirect(url_for('blog_detail', blog_id=blog_id))
-
 
 @app.route('/like_blog/<int:blog_id>', methods=['POST'])
 @login_required
@@ -493,7 +477,6 @@ def like_blog(blog_id):
     connection.close()
 
     return redirect(url_for('blog_detail', blog_id=blog_id))
-
 
 @app.route('/images', methods=['GET', 'POST'])
 @login_required
@@ -540,7 +523,6 @@ def images():
 
     return render_template('images.html', images=all_images)
 
-
 @app.route('/delete_image/<int:image_id>', methods=['POST'])
 @login_required
 def delete_image(image_id):
@@ -572,19 +554,16 @@ def delete_image(image_id):
 
     return redirect(url_for('images'))
 
-
 @app.errorhandler(413)
 def file_too_large(error):
     flash('Image is too large. Maximum file size is 16 MB.')
     return redirect(url_for('images'))
-
 
 @app.route('/logout')
 def logout():
     session.clear()
     flash('You have been logged out.')
     return redirect(url_for('login'))
-
 
 if __name__ == '__main__':
     if not app.secret_key:
