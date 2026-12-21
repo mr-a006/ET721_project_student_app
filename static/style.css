@@ -1,99 +1,151 @@
 body {
-    font-family: Arial, sans-serif;
-    background-color: #f4f4f4;
-    margin: 0;
-    padding: 20px;
+    font-family: "Times New Roman", serif;
+    background-color: #eeeeee;
+    color: black;
+    margin: 20px;
+    padding: 0;
 }
-
 .auth-container,
 .dashboard {
     background-color: white;
-    max-width: 500px;
-    margin: 30px auto;
+    max-width: 750px;
+    margin: 20px auto;
     padding: 20px;
-    border-radius: 5px;
+    border: 1px solid #999999;
+    text-align: left;
+}
+h1 {
+    color: navy;
     text-align: center;
 }
-
-h1 {
-    color: darkgreen;
+h2 {
+    color: #000080;
+    border-bottom: 1px solid #999999;
+    padding-bottom: 5px;
 }
-
+h3 {
+    color: #333333;
+}
+p {
+    font-size: 16px;
+}
+a {
+    color: blue;
+    text-decoration: underline;
+}
+a:visited {
+    color: purple;
+}
 input,
 textarea,
 select {
+    font-family: Arial, sans-serif;
+    font-size: 14px;
     width: 100%;
-    padding: 10px;
-    margin: 10px 0;
+    padding: 6px;
+    margin: 8px 0;
     box-sizing: border-box;
+    border: 1px solid #999999;
 }
-
 button {
-    background-color: green;
-    color: white;
-    padding: 10px 15px;
-    border: none;
+    font-family: "Times New Roman", serif;
+    font-size: 16px;
+    padding: 3px 10px;
+    background-color: #eeeeee;
+    color: black;
+    border: 2px outset #c0c0c0;
+    border-radius: 0;
     cursor: pointer;
 }
-
 button:hover {
-    background-color: darkgreen;
+    background-color: #e5e5e5;
 }
-
-a {
-    color: green;
-    text-decoration: none;
+button:active {
+    border-style: inset;
 }
-
-a:hover {
-    text-decoration: underline;
-}
-
 .dashboard-links a {
     display: block;
-    background-color: green;
-    color: white;
-    padding: 10px;
-    margin: 10px 0;
+    margin: 12px 0;
 }
-
 .message {
     color: green;
-    margin: 10px 0;
+    font-weight: bold;
 }
-
 .task-container {
-    max-width: 700px;
-    margin: 30px auto;
+    max-width: 750px;
+    margin: 20px auto;
 }
-
 .task-card {
-    background-color: white;
+    background-color: #f9f9f9;
     padding: 15px;
     margin: 15px 0;
-    border: 1px solid #ccc;
+    border: 1px solid #aaaaaa;
     text-align: left;
 }
-
-.task-card h3 {
-    color: darkgreen;
-}
-
-.task-actions {
+.task-actions,
+.blog-actions {
     display: flex;
-    gap: 10px;
+    flex-direction: row;
+    flex-wrap: wrap;
     align-items: center;
-    margin-top: 10px;
+    gap: 8px;
 }
-
-.task-actions form {
+.task-actions form,
+.blog-actions form {
     margin: 0;
 }
-
-.delete-button {
-    background-color: red;
+.edit-button,
+.read-more-button {
+    display: inline-block;
+    font-family: "Times New Roman", serif;
+    font-size: 16px;
+    padding: 3px 10px;
+    background-color: #eeeeee;
+    border: 2px outset #c0c0c0;
+    border-radius: 0;
+    text-decoration: underline;
+    white-space: nowrap;
 }
-
+.read-more-button {
+    color: blue;
+}
+.edit-button {
+    color: purple;
+}
+.read-more-button:visited {
+    color: blue;
+}
+.edit-button:visited {
+    color: purple;
+}
+.edit-button:hover,
+.read-more-button:hover {
+    background-color: #e5e5e5;
+}
+.edit-button:active,
+.read-more-button:active {
+    border-style: inset;
+}
+.delete-button {
+    color: darkred;
+}
 .delete-button:hover {
-    background-color: darkred;
+    background-color: #e5e5e5;
+}
+input[type="file"]::file-selector-button {
+    font-family: "Times New Roman", serif;
+    font-size: 16px;
+    padding: 3px 10px;
+    margin-right: 10px;
+    background-color: #eeeeee;
+    color: black;
+    border: 2px outset #c0c0c0;
+    border-radius: 0;
+    cursor: pointer;
+}
+input[type="file"]::file-selector-button:hover {
+    background-color: #e5e5e5;
+}
+input[type="file"]::file-selector-button:active {
+    border-style: inset;
 }

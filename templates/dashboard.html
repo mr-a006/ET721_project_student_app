@@ -10,23 +10,19 @@
     <div class="dashboard">
         <h1>Student Learning Management App</h1>
 
-        <h2>Welcome, {{ session['username'] }}!</h2>
+        <h2 style="text-align: center;">Welcome, {{ session['username'] }}!</h2>
 
-        <p>Welcome to your student dashboard.</p>
+        <p style="text-align: center;">Welcome to your student dashboard.</p>
 
-        {% with messages = get_flashed_messages() %}
-            {% for message in messages %}
-                <p class="message">{{ message }}</p>
-            {% endfor %}
-        {% endwith %}
-
-        <div class="dashboard-links">
+        <div class="dashboard-links" style="text-align: center;">
             <a href="{{ url_for('tasks') }}">My Tasks</a>
-            <a href="#">Blogs</a>
-            <a href="#">My Notes</a>
+            <a href="{{ url_for('blogs') }}">Blogs</a>
+            <a href="{{ url_for('images') }}">My Images</a>
         </div>
 
-        <a href="{{ url_for('logout') }}">Logout</a>
+        <p style="text-align: center;">
+            <a href="{{ url_for('logout') }}">Logout</a>
+        </p>
     </div>
 </body>
 </html>

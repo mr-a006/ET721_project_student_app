@@ -34,9 +34,8 @@
                    value="{{ task.due_date.strftime('%Y-%m-%d') if task.due_date else '' }}">
 
             <button type="submit">Save Changes</button>
+            <a href="{{ url_for('tasks') }}" class="edit-button">Back to Tasks</a>
         </form>
-
-        <p><a href="{{ url_for('tasks') }}">Back to Tasks</a></p>
     </div>
 </body>
 </html>
